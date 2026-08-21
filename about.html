@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVera — About Us Section</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#12241c;
+    --green:#6fbf3e;
+    --yellow:#f5b731;
+    --text-muted:#7c8a83;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Manrope',sans-serif;background:#fff;}
+  .container{max-width:1200px;margin:0 auto;padding:0 40px;}
+
+  /* TRUSTED BAR */
+  .trusted{padding:70px 0 40px;text-align:center;}
+  .trusted p{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#1c1c1c;margin-bottom:36px;}
+  .logos{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;}
+  .logos span{font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;color:#b9c0bc;display:flex;align-items:center;gap:6px;}
+  .logos span.dark{color:#171717;}
+  .logos span.icon::before{content:"◇";color:#b9c0bc;}
+
+  /* ABOUT SECTION */
+  .about{padding:20px 0 90px;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+
+  .about-visual{position:relative;height:520px;}
+  .img-main{
+    position:absolute;left:0;top:0;width:63%;height:100%;
+    border-radius:220px 220px 24px 24px;overflow:hidden;
+    box-shadow:0 25px 50px rgba(0,0,0,.12);
+  }
+  .img-main img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .img-secondary{
+    position:absolute;right:0;bottom:0;width:38%;height:44%;
+    border-radius:120px 120px 20px 20px;overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);border:6px solid #fff;
+  }
+  .img-secondary img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .badge{
+    position:absolute;right:10%;top:36%;width:150px;height:150px;
+    background:var(--yellow);border-radius:50%;
+    border:2.5px dashed rgba(255,255,255,.6);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#1c1c1c;text-align:center;box-shadow:0 15px 30px rgba(245,183,49,.4);
+    z-index:3;
+  }
+  .badge .num{font-family:'Poppins',sans-serif;font-weight:800;font-size:34px;line-height:1;margin-bottom:4px;}
+  .badge .label{font-size:11.5px;font-weight:600;line-height:1.3;}
+
+  .scribble{position:absolute;right:2%;top:8%;z-index:1;}
+
+  .rays{position:absolute;left:2%;top:0%;z-index:1;}
+
+  .about-content .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    color:var(--green);font-size:13px;font-weight:700;
+    text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;
+  }
+  .about-content .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+  .about-content h2{
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:42px;
+    color:#131313;line-height:1.25;margin-bottom:22px;letter-spacing:-0.5px;
+  }
+  .about-content > p{color:var(--text-muted);font-size:15px;line-height:1.8;max-width:460px;margin-bottom:38px;}
+
+  .stats{display:flex;align-items:center;gap:30px;margin-bottom:42px;}
+  .stat{padding-right:30px;border-right:1px solid #e4e7e5;}
+  .stat:last-child{border-right:none;}
+  .stat .n{font-family:'Poppins',sans-serif;font-weight:800;font-size:32px;color:#131313;margin-bottom:4px;}
+  .stat .l{font-size:13px;color:var(--text-muted);font-weight:500;}
+
+  .btn-view{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green);color:#fff;font-weight:700;font-size:14.5px;
+    padding:16px 30px;border-radius:8px;text-decoration:none;
+    box-shadow:0 12px 24px rgba(111,191,62,.35);
+  }
+
+  @media(max-width:1024px){
+    .about-grid{grid-template-columns:1fr;}
+    .about-visual{height:440px;max-width:520px;margin:0 auto;}
+  }
+  @media(max-width:640px){
+    .about-content h2{font-size:30px;}
+    .logos{gap:28px;}
+    .stats{flex-wrap:wrap;row-gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="trusted">
+  <div class="container">
+    <p>Trusted by Companies All Over the World</p>
+    <div class="logos">
+      <span class="icon">CANNABISAN</span>
+      <span class="dark">DocuSign</span>
+      <span>Crompton</span>
+      <span>◎ SECLOGK</span>
+      <span>⌇ softluance ~</span>
+      <span>oudemi</span>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about-grid">
+
+    <div class="about-visual">
+      <div class="rays">
+        <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
+          <line x1="10" y1="30" x2="0" y2="20" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+          <line x1="20" y1="14" x2="14" y2="0" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+          <line x1="35" y1="8" x2="33" y2="-6" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="img-main">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" alt="Graduates celebrating">
+      </div>
+
+      <div class="badge">
+        <span class="num">25</span>
+        <span class="label">Years of<br>Excellence</span>
+      </div>
+
+      <div class="scribble">
+        <svg width="70" height="60" viewBox="0 0 70 60" fill="none">
+          <path d="M2 10 Q18 -4 30 10 T58 10 Q66 14 60 24 Q54 34 40 26 Q30 20 20 30 Q12 38 20 46 Q28 54 40 46" stroke="#6fbf3e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="img-secondary">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" alt="Student with books">
+      </div>
+    </div>
+
+    <div class="about-content">
+      <span class="eyebrow">About Us</span>
+      <h2>Empower Your Learning<br>Journey Everyday</h2>
+      <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour or randomised words.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="n">5K+</div>
+          <div class="l">Online Courses</div>
+        </div>
+        <div class="stat">
+          <div class="n">7K+</div>
+          <div class="l">Students each year</div>
+        </div>
+        <div class="stat">
+          <div class="n">24+</div>
+          <div class="l">Award Winning</div>
+        </div>
+      </div>
+
+      <a href="#" class="btn-view">View More Details</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
