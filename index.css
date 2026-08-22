@@ -1,0 +1,362 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f7f1;
+    color: #071c20;
+    line-height: 1.5;
+}
+
+.container {
+    width: min(100% - 40px, 910px);
+    margin: auto;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+
+.teachers {
+    padding: 40px 0 105px;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    display: block;
+    color: #0b9b55;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-head h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #071b1f;
+}
+
+
+
+
+.teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.teacher-card {
+    background: #ffffff;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.035);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.teacher-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.10);
+}
+
+.teacher-card img {
+    height: 143px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.teacher-card:hover img {
+    transform: scale(1.04);
+}
+
+.teacher-info {
+    height: 56px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.teacher-info strong {
+    font-size: 11px;
+    color: #061a1e;
+    margin-bottom: 3px;
+}
+
+.teacher-info span {
+    font-size: 8px;
+    color: #7b8585;
+}
+
+
+
+.faq {
+    padding: 0 0 40px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 313px 1fr;
+    gap: 31px;
+    align-items: center;
+}
+
+
+
+.faq-photo {
+    width: 100%;
+    height: 275px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.faq-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.faq-photo:hover img {
+    transform: scale(1.05);
+}
+
+
+
+.faq-content {
+    width: 100%;
+}
+
+.faq-content .eyebrow {
+    margin-bottom: 10px;
+}
+
+.faq-content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #061b1f;
+}
+
+
+
+.faq-item {
+    border-bottom: 1px solid #deddd6;
+    padding: 0;
+}
+
+.faq-item summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+
+    padding: 12px 20px 12px 0;
+
+    font-size: 10px;
+    font-weight: 500;
+    color: #071a1d;
+
+    transition: color 0.3s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.faq-item summary::after {
+    content: "+";
+
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #0b9b55;
+    font-size: 14px;
+    font-weight: 400;
+
+    transition: transform 0.3s ease;
+}
+
+
+
+.faq-item[open] summary::after {
+    content: "−";
+    transform: translateY(-50%);
+}
+
+.faq-item[open] summary {
+    color: #0b9b55;
+}
+
+
+
+.faq-item p {
+    max-width: 450px;
+
+    font-size: 8px;
+    line-height: 1.7;
+    color: #7c8585;
+
+    padding: 0 30px 12px 0;
+
+    animation: faqOpen 0.3s ease;
+}
+
+@keyframes faqOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+@media (max-width: 800px) {
+
+    .container {
+        width: min(100% - 30px, 650px);
+    }
+
+    .teacher-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .faq-photo {
+        height: 300px;
+    }
+}
+
+
+
+
+@media (max-width: 500px) {
+
+    .teachers {
+        padding-top: 30px;
+        padding-bottom: 70px;
+    }
+
+    .section-head h2 {
+        font-size: 21px;
+    }
+
+    .teacher-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .teacher-card img {
+        height: 240px;
+    }
+
+    .teacher-info {
+        height: 65px;
+        padding: 12px 15px;
+    }
+
+    .teacher-info strong {
+        font-size: 13px;
+    }
+
+    .teacher-info span {
+        font-size: 10px;
+    }
+
+    .faq-grid {
+        gap: 25px;
+    }
+
+    .faq-photo {
+        height: 250px;
+    }
+
+    .faq-content h2 {
+        font-size: 20px;
+    }
+
+    .faq-item summary {
+        font-size: 11px;
+        padding: 15px 25px 15px 0;
+    }
+
+    .faq-item p {
+        font-size: 9px;
+    }
+}
+
+
+
+
+@media (max-width: 350px) {
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .teacher-card img {
+        height: 210px;
+    }
+
+    .faq-photo {
+        height: 220px;
+    }
+}
+
+
+.faq-item {
+    border-bottom: 1px solid #deddd6;
+}
+
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 12px 25px 12px 0;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0b9b55;
+    font-size: 16px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
