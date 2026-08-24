@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVera — Hero Section</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15422b;
+    --bg2:#205d3a;
+    --green-bright:#8de55a;
+    --yellow:#f5c518;
+    --text-muted:#a3b2ab;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Manrope',sans-serif;background:var(--bg);}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1200px;margin:0 auto;padding:0 40px;}
+
+  /* HEADER */
+  header{padding:26px 0;}
+  .navbar{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;color:#fff;font-family:'Poppins',sans-serif;}
+  .logo-icon{
+    width:24px;height:24px;border-radius:50%;border:2.5px solid var(--green-bright);
+    position:relative;display:inline-block;
+  }
+  .logo-icon::after{
+    content:"";position:absolute;top:1px;right:0px;width:5px;height:5px;
+    border-radius:50%;background:var(--green-bright);
+  }
+  nav ul{display:flex;gap:34px;}
+  nav a{color:#dfe6e1;font-size:14.5px;font-weight:500;display:flex;align-items:center;gap:4px;}
+  nav a.active-link{color:var(--green-bright);}
+  .nav-actions{display:flex;align-items:center;gap:20px;}
+  .nav-actions .search-icon{color:#fff;font-size:17px;}
+  .login-btn{
+    background:var(--green-bright);color:#0e2a1c;
+    padding:10px 20px;border-radius:30px;font-weight:700;font-size:13.5px;
+    display:flex;align-items:center;gap:6px;
+  }
+
+  /* HERO */
+  .hero{padding:40px 0 60px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;}
+
+  .hero-content{position:relative;}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    color:var(--green-bright);font-size:12.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:1.2px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-bright);}
+
+  .hero-content h1{
+    font-family:'Poppins',sans-serif;font-weight:700;
+    font-size:50px;color:#fff;margin-bottom:20px;letter-spacing:-1px;line-height:1.25;
+  }
+  .hero-content p{color:var(--text-muted);font-size:14.5px;max-width:390px;margin-bottom:28px;line-height:1.75;}
+
+  .hero-cta{display:flex;align-items:center;gap:20px;margin-bottom:38px;}
+  .btn-primary{
+    background:var(--yellow);color:#12240f;font-weight:700;font-size:14.5px;
+    padding:15px 26px;border-radius:30px;display:inline-flex;
+  }
+  .play-link{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;font-size:14px;}
+  .play-circle{
+    width:42px;height:42px;border-radius:50%;background:var(--green-bright);
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:#0e2a1c;
+  }
+
+  .hero-live{position:absolute;left:-130px;bottom:60px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:rgba(14,42,28,.55);backdrop-filter:blur(6px);padding:14px 18px;border-radius:20px;}
+  .hero-live .avatars{display:flex;align-items:center;justify-content:flex-start;}
+  .avatars img{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);object-fit:cover;margin-left:-9px;}
+  .avatars img:first-child{margin-left:0;}
+  .avatar-plus{
+    width:30px;height:30px;border-radius:50%;background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+    color:#12240f;margin-left:-9px;border:2px solid var(--bg);font-size:13px;
+  }
+
+  /* decorative sparkles */
+  .sparkle{position:absolute;pointer-events:none;}
+  .sparkle svg{display:block;}
+  .sparkle-1{top:78px;right:60px;}
+
+  /* HERO VISUAL */
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;height:520px;margin-bottom:46px;}
+  .hero-live .eyebrow{margin-bottom:10px;}
+  .glow-ring{
+    position:absolute;width:440px;height:520px;border-radius:280px;
+    border:1px solid rgba(141,229,90,.18);
+  }
+  .glow-ring::before{
+    content:"";position:absolute;inset:-24px;border-radius:280px;
+    border:1px solid rgba(141,229,90,.08);
+  }
+  .dots-pattern{
+    position:absolute;right:-10px;top:30px;width:110px;height:110px;
+    background-image:radial-gradient(rgba(141,229,90,.4) 1.4px, transparent 1.4px);
+    background-size:11px 11px;opacity:.6;
+  }
+  .flower-doodle{position:absolute;left:5px;bottom:120px;}
+
+  .hero-photo-wrap{
+    width:380px;height:460px;border-radius:280px;
+    overflow:hidden;position:relative;z-index:2;
+    background:linear-gradient(160deg,#dfe9df,#c7d6cb);
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    border:6px solid rgba(255,255,255,.05);
+  }
+  .hero-photo-wrap svg{width:100%;height:100%;display:block;}
+
+  .hero-progress{position:absolute;left:0;right:0;bottom:-66px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:3; justify-self: center;}
+  .hero-progress .pnum{color:#5c6b64;font-size:13px;font-weight:700;}
+  .hero-progress .pnum.active{color:var(--green-bright);}
+  .hero-progress .bar{width:170px;height:2px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;}
+  .hero-progress .bar span{display:block;width:35%;height:100%;background:var(--green-bright);}
+
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+    .hero-visual{height:400px;}
+    .hero-photo-wrap{width:300px;height:380px;border-radius:120px;}
+    .glow-ring{width:360px;height:360px;}
+  }
+  @media(max-width:640px){
+    .hero-content h1{font-size:32px;}
+    .hero-cta{flex-wrap:wrap;}
+    .hero-photo-wrap{width:230px;height:290px;border-radius:100px;}
+    .glow-ring{width:270px;height:270px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo"><span class="logo-icon"></span>EduVera</div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active-link">Home</a></li>
+        <li><a href="#">Courses ▾</a></li>
+        <li><a href="#">Pages ▾</a></li>
+        <li><a href="#">Blog ▾</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <a href="#" class="login-btn">↑ Login / Register</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+      <span class="eyebrow">Live Education</span>
+
+      <div class="sparkle sparkle-1">
+        <svg width="34" height="46" viewBox="0 0 34 46" fill="none">
+          <path d="M9 0 C9 8 12 12 20 12 C12 12 9 16 9 24 C9 16 6 12 -2 12 C6 12 9 8 9 0Z" fill="#8de55a" opacity="0.85"/>
+          <path d="M9 24 C7 30 5 34 0 38" stroke="#8de55a" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <h1>Developing Thoughts<br>for the Future</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, proin leo posuere nec, lacinia turpis. In dapibus convallis ante.</p>
+
+      <div class="hero-cta">
+        <a href="#" class="btn-primary">Let's Talk Us</a>
+        <a href="#" class="play-link"><span class="play-circle">▶</span> View 3 Minutes</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glow-ring"></div>
+      <div class="dots-pattern"></div>
+      <div class="flower-doodle">
+        <svg width="30" height="40" viewBox="0 0 30 40" fill="none">
+          <path d="M15 40 C15 28 15 20 15 12" stroke="#f5c518" stroke-width="1.4"/>
+          <circle cx="15" cy="10" r="5" fill="#f5c518" opacity="0.9"/>
+          <circle cx="8" cy="16" r="3" fill="#f5c518" opacity="0.7"/>
+          <circle cx="22" cy="16" r="3" fill="#f5c518" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <img src="https://www.peterdyerphotos.co.uk/wp-content/uploads/2022/10/Graduation-Photography-by-Peter-Dyer-Photographs_2.jpg" alt="Graduate student" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+
+      <div class="hero-live">
+        <span class="eyebrow">Live Students</span>
+        <div class="avatars">
+          <img src="https://i.pravatar.cc/80?img=32">
+          <img src="https://i.pravatar.cc/80?img=45">
+          <img src="https://i.pravatar.cc/80?img=12">
+          <span class="avatar-plus">+</span>
+        </div>
+      </div>
+
+      <div class="hero-progress">
+        <span class="pnum">01</span>
+        <span class="pnum active">02</span>
+        <div class="bar"><span></span></div>
+        <span class="pnum">03</span>
+        <span class="pnum">04</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
